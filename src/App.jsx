@@ -124,7 +124,7 @@ function Stage() {
   return (
     <section className="projects" id="projects">
       <h2>Projects you can run</h2>
-      <p className="under">Pick one marked Live. Most run in this window, and two open in a new tab.</p>
+      <p className="under">Pick one marked Live. Most run in this window, and three open in a new tab.</p>
 
       <div className="stage">
         <div className={`window glass${running ? ' running' : ''}${full ? ' full' : ''}`} data-lit>

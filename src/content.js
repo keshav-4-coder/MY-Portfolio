@@ -3,7 +3,7 @@
 export const person = {
   name: ['Keshav', 'Thapa', 'Xetri'],
   intro: 'I take AI from raw data to a product people can open and use.',
-  now: 'Computer Science with AI student in Kathmandu. Interning now, and open to remote and freelance work.',
+  now: 'Computer Science with AI student in Kathmandu. About to start a research internship, and open to remote and freelance work.',
   email: 'keshavthapa1100@gmail.com',
   phone: '+977 9761583676',
   github: 'https://github.com/keshav-4-coder',
@@ -93,9 +93,14 @@ export const projects = [
     id: 'interview',
     title: 'Interview Prep',
     text: 'Gemini asks interview questions for the role you want. Answer out loud or by typing, then read what worked and what to change, like notes in the margin.',
-    points: ['I worked on the front end with Aashish Shrestha. Kishan Chaudhary and Anil Bohara built the back end.'],
+    points: [
+      'Press “Try 3 questions” to practise without an account. That part uses written questions and simple checks, not Gemini.',
+      'I worked on the front end with Aashish Shrestha. Kishan Chaudhary and Anil Bohara built the back end.',
+      'If nobody has visited for a while, it takes about a minute to wake up.',
+    ],
     stack: 'Django, JavaScript, Gemini API',
     code: repo('Interview-Prepare-with-AI'),
+    site: 'https://interviewai-l3pm.onrender.com',
     image: '/interview.webp',
     alt: 'A report on a practice interview, with a score, the spoken answer and notes beside it.',
   },
@@ -148,14 +153,14 @@ export const pipeline = {
 }
 
 export const road = [
-  ['Now', 'Studying Computer Science with AI, interning, and building things that run.'],
+  ['Now', 'Studying Computer Science with AI, starting a research internship at Sunway College, and building things that run.'],
   ['2027', 'Graduate. Put Khata in front of real shops, then train, serve and watch my own models inside it.'],
   ['2028', 'Work as an AI engineer who owns the whole path: the data, the model, the product, and what happens after launch.'],
 ]
 
 export const education = [
   {
-    title: 'Computer Science with Artificial Intelligence, BCS (Hons)',
+    title: 'Computer Science with Artificial Intelligence, BSc (Hons)',
     place: 'Birmingham City University, taught at Sunway College Kathmandu',
     when: '2024 to 2027 (expected)',
   },
