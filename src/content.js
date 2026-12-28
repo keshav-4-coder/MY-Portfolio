@@ -77,7 +77,7 @@ export const projects = [
   },
   {
     id: 'career',
-    title: 'Career Guidance with AI',
+    title: 'Career Guidance',
     text: 'Students finishing +2 tell an AI mentor what they enjoy. It asks questions, then marks out a trail with steps and realistic times that they can save and tick off.',
     points: [
       'I was the full-stack developer in a team of three, with Aashish Shrestha and Bidhan K.C.',
@@ -91,7 +91,7 @@ export const projects = [
   },
   {
     id: 'interview',
-    title: 'Interview Prep with AI',
+    title: 'Interview Prep',
     text: 'Gemini asks interview questions for the role you want. Answer out loud or by typing, then read what worked and what to change, like notes in the margin.',
     points: ['I worked on the front end with Aashish Shrestha. Kishan Chaudhary and Anil Bohara built the back end.'],
     stack: 'Django, JavaScript, Gemini API',
