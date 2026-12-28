@@ -26,6 +26,19 @@ function CodeLink({ href, name }) {
   )
 }
 
+function Links({ item }) {
+  return (
+    <p className="links">
+      {item.demo && (
+        <a className="text-link" href={item.demo} {...outside}>
+          Try it live<span className="sr-only">: {item.title}</span>
+        </a>
+      )}
+      <CodeLink href={item.code} name={item.title} />
+    </p>
+  )
+}
+
 function Header() {
   return (
     <header className="top">
@@ -153,7 +166,7 @@ function TeamApp({ app }) {
     <article className="team-app">
       <div className="frame shot" data-lit>
         <Glow />
-        <img src={app.image.src} alt={app.image.alt} width="1100" height="788" loading="lazy" />
+        <img src={app.image.src} alt={app.image.alt} width="1100" height="696" loading="lazy" />
       </div>
       <h3>{app.title}</h3>
       <p>{app.summary}</p>
@@ -179,7 +192,7 @@ function Pipeline({ item }) {
         ))}
       </ol>
       {item.note && <p className="stack">{item.note}</p>}
-      {item.code && <CodeLink href={item.code} name={item.title} />}
+      {item.code && <Links item={item} />}
     </article>
   )
 }
@@ -199,15 +212,15 @@ function Projects() {
           <Pipeline key={item.title} item={item} />
         ))}
       </div>
-      <h3 className="more-title">More on GitHub</h3>
+      <h3 className="more-title">More projects</h3>
       <ul className="more">
         {moreWork.map((item) => (
           <li key={item.title}>
-            <a href={item.code} {...outside}>
-              {item.title}
-            </a>
+            <img src={item.image.src} alt={item.image.alt} width="900" height="542" loading="lazy" />
+            <h4>{item.title}</h4>
             <p>{item.text}</p>
-            <span className="stack">{item.stack}</span>
+            <p className="stack">Built with {item.stack}</p>
+            <Links item={item} />
           </li>
         ))}
       </ul>

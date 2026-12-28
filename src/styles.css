@@ -324,10 +324,12 @@ main > section { width: min(100%, 1320px); margin-inline: auto; padding-inline: 
 .pipeline li span { color: var(--grey); }
 
 .more-title { padding-top: clamp(80px, 10vw, 136px); }
-.more { padding-top: 24px; }
-.more li { display: grid; gap: 4px; padding-block: 20px; border-top: 1px solid var(--line); }
-.more a { font-weight: 700; font-stretch: 110%; font-size: 1.2rem; text-decoration-color: var(--light); text-decoration-thickness: 2px; text-underline-offset: 6px; justify-self: start; }
-.more a:hover { text-decoration-thickness: 4px; }
+.more { display: grid; gap: 64px clamp(32px, 5vw, 80px); padding-top: 36px; }
+.more li { display: grid; gap: 10px; align-content: start; }
+.more img { width: 100%; height: auto; margin-bottom: 10px; border: 1px solid var(--border); filter: grayscale(1) brightness(0.93) contrast(1.06); transition: filter 0.3s; }
+.more li:is(:hover, :focus-within) img { filter: none; }
+.more h4 { margin: 0; font-size: 1.35rem; font-stretch: 110%; line-height: 1.2; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 
 @media (min-width: 860px) {
   .khata { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
@@ -335,7 +337,7 @@ main > section { width: min(100%, 1320px); margin-inline: auto; padding-inline: 
   .pipeline ol { grid-auto-flow: column; grid-auto-columns: 1fr; padding-top: 24px; }
   .pipeline li { padding: 26px 16px 0 0; border-left: 0; border-top: 2px solid var(--border); }
   .pipeline li::before { top: -8px; left: 0; }
-  .more li { grid-template-columns: 1.1fr 1.6fr 1fr; gap: 32px; align-items: baseline; }
+  .more { grid-template-columns: 1fr 1fr; }
 }
 
 /* ---- CV: a white sheet on the black page ---- */
