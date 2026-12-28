@@ -3,7 +3,7 @@
 export const person = {
   name: ['Keshav', 'Thapa', 'Xetri'],
   intro: 'I take AI from raw data to a product people can open and use.',
-  now: 'Computer Science with AI student in Kathmandu. About to start a research internship, and open to remote and freelance work.',
+  now: 'Computer Science with AI student in Kathmandu, open to remote and freelance work.',
   email: 'keshavthapa1100@gmail.com',
   phone: '+977 9761583676',
   github: 'https://github.com/keshav-4-coder',
@@ -153,7 +153,7 @@ export const pipeline = {
 }
 
 export const road = [
-  ['Now', 'Studying Computer Science with AI, starting a research internship at Sunway College, and building things that run.'],
+  ['Now', 'Studying Computer Science with AI and building things that run.'],
   ['2027', 'Graduate. Put Khata in front of real shops, then train, serve and watch my own models inside it.'],
   ['2028', 'Work as an AI engineer who owns the whole path: the data, the model, the product, and what happens after launch.'],
 ]
@@ -189,5 +189,5 @@ export const certifications = [
 
 export const about = [
   'I’m from Gulmi and live in Kathmandu. I taught myself Django, Docker, Airflow and MLflow by building projects with them.',
-  'Right now I’m working on a 4×4 RC car driven from a controller through a Raspberry Pi. Away from code I run Infinite Esports, a Free Fire squad that has won Champion Rush.',
+  'Right now I’m working on a 4×4 RC car driven from a controller through a Raspberry Pi.',
 ]
