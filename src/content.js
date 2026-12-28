@@ -94,7 +94,7 @@ export const projects = [
     title: 'Interview Prep',
     text: 'Gemini asks interview questions for the role you want. Answer out loud or by typing, then read what worked and what to change, like notes in the margin.',
     points: [
-      'Press “Try 3 questions” to practise without an account. That part uses written questions and simple checks, not Gemini.',
+      'Create a free account for Gemini’s questions, or press “Try 3 questions” for a quick practice without one.',
       'It began as a group project where I worked on the front end. I update and run it now.',
       'If nobody has visited for a while, it takes about a minute to wake up.',
     ],
