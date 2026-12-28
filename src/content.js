@@ -189,5 +189,4 @@ export const certifications = [
 
 export const about = [
   'I’m from Gulmi and live in Kathmandu. I taught myself Django, Docker, Airflow and MLflow by building projects with them.',
-  'Right now I’m working on a 4×4 RC car driven from a controller through a Raspberry Pi.',
 ]
