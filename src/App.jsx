@@ -124,7 +124,7 @@ function Stage() {
   return (
     <section className="projects" id="projects">
       <h2>Projects you can run</h2>
-      <p className="under">Pick one marked Live and press Run. It opens in this window, on this page.</p>
+      <p className="under">Pick one marked Live. Most run in this window, and two open in a new tab.</p>
 
       <div className="stage">
         <div className={`window glass${running ? ' running' : ''}${full ? ' full' : ''}`} data-lit>
@@ -154,6 +154,14 @@ function Stage() {
                     </svg>
                     Run<span className="sr-only"> {project.title}</span>
                   </button>
+                )}
+                {project.site && (
+                  <a className="run" href={project.site} {...outside}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 16 17 7M9.5 7H17v7.5" fill="none" stroke="currentColor" strokeWidth="2.4" />
+                    </svg>
+                    Open<span className="sr-only"> {project.title} in a new tab</span>
+                  </a>
                 )}
               </>
             )}
@@ -195,11 +203,6 @@ function Stage() {
               </ul>
               <p className="stack">Built with {item.stack}</p>
               <p className="links">
-                {item.site && (
-                  <a className="text-link" href={item.site} {...outside}>
-                    Open the live site<span className="sr-only"> of {item.title}</span>
-                  </a>
-                )}
                 <a className="text-link" href={item.code} {...outside}>
                   View the code<span className="sr-only"> for {item.title} on GitHub</span>
                 </a>

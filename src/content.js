@@ -64,12 +64,14 @@ export const projects = [
     title: 'Khata',
     text: 'Many small shops in Nepal sell on credit and track it in a paper notebook. Khata replaces the notebook with sales, credit, payments and stock in one place, and shows who to remind first.',
     points: [
+      'Press “Try the demo shop” for a sample shop of your own.',
       'Balances are added up from the ledger every time, so they can’t drift.',
       'Money is kept as whole paisa, so nothing is lost in rounding.',
       'Two sales at once are safe, because the customer’s row is locked.',
     ],
     stack: 'Next.js, TypeScript, PostgreSQL, Prisma',
     code: repo('khata'),
+    site: 'https://khata-theta-gules.vercel.app',
     image: '/khata-today.webp',
     alt: 'Khata’s Today screen: total owed, how old the debts are, and a list of customers to remind.',
   },
@@ -77,9 +79,13 @@ export const projects = [
     id: 'career',
     title: 'Career Guidance with AI',
     text: 'Students finishing +2 tell an AI mentor what they enjoy. It asks questions, then marks out a trail with steps and realistic times that they can save and tick off.',
-    points: ['I was the full-stack developer in a team of three, with Aashish Shrestha and Bidhan K.C.'],
+    points: [
+      'I was the full-stack developer in a team of three, with Aashish Shrestha and Bidhan K.C.',
+      'If nobody has visited for a while, it takes about a minute to wake up.',
+    ],
     stack: 'React, Django, Claude API',
     code: repo('CARRIER-GUIDENCE-WITH-AI'),
+    site: 'https://carrier-guidence-with-ai.onrender.com',
     image: '/career.webp',
     alt: 'A chat with the AI mentor beside a trail towards becoming a cybersecurity analyst.',
   },
@@ -161,7 +167,7 @@ export const education = [
 ]
 
 export const skills = [
-  ['Languages', 'Python, JavaScript, PHP, SQL, Bash, HTML and CSS'],
+  ['Languages', 'Python, JavaScript, TypeScript, PHP, SQL, Bash, HTML and CSS'],
   ['Web', 'Django, React, Next.js, FastAPI, Node.js, Bootstrap'],
   ['AI and data', 'scikit-learn, XGBoost, Pandas, NumPy, MLflow, Evidently AI, Claude API, Gemini API'],
   ['Databases', 'PostgreSQL, MySQL, MariaDB ColumnStore, Redis, SQLite'],
