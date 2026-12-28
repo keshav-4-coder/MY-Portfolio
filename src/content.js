@@ -83,7 +83,7 @@ export const projects = [
       'It began as a group project where I was the full-stack developer. I update and run it now.',
       'If nobody has visited for a while, it takes about a minute to wake up.',
     ],
-    stack: 'React, Django, Claude API',
+    stack: 'React, Django, Gemini API',
     code: repo('CARRIER-GUIDENCE-WITH-AI'),
     site: 'https://carrier-guidence-with-ai.onrender.com',
     image: '/career.webp',
@@ -174,7 +174,7 @@ export const education = [
 export const skills = [
   ['Languages', 'Python, JavaScript, TypeScript, PHP, SQL, Bash, HTML and CSS'],
   ['Web', 'Django, React, Next.js, FastAPI, Node.js, Bootstrap'],
-  ['AI and data', 'scikit-learn, XGBoost, Pandas, NumPy, MLflow, Evidently AI, Claude API, Gemini API'],
+  ['AI and data', 'scikit-learn, Pandas, NumPy, MLflow'],
   ['Databases', 'PostgreSQL, MySQL, MariaDB ColumnStore, Redis, SQLite'],
   ['Tools', 'Docker, Airflow, Git, Linux, Jupyter, Figma, Canva'],
 ]
@@ -188,6 +188,6 @@ export const certifications = [
 ]
 
 export const about = [
-  'I’m from Gulmi and live in Kathmandu. I taught myself Django, Docker, Airflow, MLflow and the Claude and Gemini APIs by building projects with them.',
+  'I’m from Gulmi and live in Kathmandu. I taught myself Django, Docker, Airflow and MLflow by building projects with them.',
   'Right now I’m working on a 4×4 RC car driven from a controller through a Raspberry Pi. Away from code I run Infinite Esports, a Free Fire squad that has won Champion Rush.',
 ]
