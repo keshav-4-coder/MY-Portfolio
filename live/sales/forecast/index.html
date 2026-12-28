@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast | SalesML</title>
+  <meta name="description" content="Forecasts the next three months of sales, and shows how often it has been wrong.">
+  <link rel="icon" type="image/svg+xml" href="/live/sales/static/mark.svg">
+  <link rel="stylesheet" href="/live/sales/static/css/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/live/sales/"><img src="/live/sales/static/mark.svg" width="28" height="28" alt="">SalesML</a>
+    <nav aria-label="Main">
+      
+      <a href="/live/sales/" >Overview</a>
+      <a href="/live/sales/forecast/" aria-current="page">Forecast</a>
+      <a href="/live/sales/data/" >Data</a>
+      
+      
+    </nav>
+  </header>
+  <main>
+    
+    
+<section class="band">
+  <h1>Forecast by category</h1>
+  <p class="lead">Each chart has its own scale. The dashed line is the forecast.</p>
+  <div class="panels"><figure><figcaption>Appliances</figcaption><div class="chart" data-chart="panels" data-index="0"></div></figure><figure><figcaption>Electronics</figcaption><div class="chart" data-chart="panels" data-index="1"></div></figure><figure><figcaption>Furniture</figcaption><div class="chart" data-chart="panels" data-index="2"></div></figure><figure><figcaption>Office Supplies</figcaption><div class="chart" data-chart="panels" data-index="3"></div></figure></div>
+</section>
+<section class="band">
+  <h2>How good is it?</h2>
+  <p>To find out, the model was sent back to 22 different months in the past. Each time it learned only from what had happened by then, forecast the next three months, and was compared with what really sold. Three simple rules did the same test.</p>
+  
+<table>
+  <caption>Average miss when forecasting three months ahead, over 22 past starting points. Lower is better.</caption>
+  <thead><tr><th scope="col">Way of guessing</th><th scope="col">Each category</th><th scope="col">All sales</th></tr></thead>
+  <tbody><tr class="ours"><th scope="row">This model</th><td>16.5%</td><td>12.2%</td></tr><tr><th scope="row">Same month last year</th><td>20.0%</td><td>13.5%</td></tr><tr><th scope="row">Average of the last 3 months</th><td>22.9%</td><td>19.0%</td></tr><tr><th scope="row">Average of the last 12 months</th><td>19.1%</td><td>15.4%</td></tr></tbody>
+</table>
+
+</section>
+<section class="band">
+  <h2>How it works</h2>
+  <p>Sales here follow the year: quiet in January, busy from October to December. The model describes each month as a share of the category’s recent average, using the season, the same month last year and the last three months. It learns from all categories together, because four years is only 48 months for each one.</p>
+  <p>The answer is the average of two small models, ridge regression and a random forest. The shaded range comes from its own past misses.</p>
+</section>
+<script id="panels" type="application/json">[{"name": "Appliances", "history": [["2022-01", 7494], ["2022-02", 11603], ["2022-03", 12986], ["2022-04", 19742], ["2022-05", 9276], ["2022-06", 15554], ["2022-07", 14329], ["2022-08", 13284], ["2022-09", 15247], ["2022-10", 12627], ["2022-11", 15335], ["2022-12", 15946], ["2023-01", 7637], ["2023-02", 11948], ["2023-03", 9780], ["2023-04", 12200], ["2023-05", 11814], ["2023-06", 12955], ["2023-07", 15443], ["2023-08", 11321], ["2023-09", 11728], ["2023-10", 11713], ["2023-11", 17742], ["2023-12", 10743], ["2024-01", 6934], ["2024-02", 10798], ["2024-03", 9845], ["2024-04", 11162], ["2024-05", 6265], ["2024-06", 9102], ["2024-07", 6722], ["2024-08", 10126], ["2024-09", 12529], ["2024-10", 8870], ["2024-11", 16220], ["2024-12", 13977], ["2025-01", 13535], ["2025-02", 11175], ["2025-03", 12122], ["2025-04", 12808], ["2025-05", 9988], ["2025-06", 6621], ["2025-07", 14511], ["2025-08", 11945], ["2025-09", 9233], ["2025-10", 18244], ["2025-11", 17282], ["2025-12", 15629]], "forecast": [["2026-01", 12760, 8513, 17008], ["2026-02", 11903, 7941, 15865], ["2026-03", 13216, 8817, 17615]]}, {"name": "Electronics", "history": [["2022-01", 55023], ["2022-02", 68977], ["2022-03", 79800], ["2022-04", 83920], ["2022-05", 127897], ["2022-06", 79121], ["2022-07", 96476], ["2022-08", 97869], ["2022-09", 72682], ["2022-10", 137996], ["2022-11", 130002], ["2022-12", 108792], ["2023-01", 80096], ["2023-02", 60337], ["2023-03", 111181], ["2023-04", 112870], ["2023-05", 115021], ["2023-06", 81708], ["2023-07", 94498], ["2023-08", 84499], ["2023-09", 74305], ["2023-10", 104594], ["2023-11", 131934], ["2023-12", 143809], ["2024-01", 59859], ["2024-02", 60810], ["2024-03", 102672], ["2024-04", 85731], ["2024-05", 94206], ["2024-06", 80698], ["2024-07", 99688], ["2024-08", 105908], ["2024-09", 86614], ["2024-10", 117461], ["2024-11", 129623], ["2024-12", 134454], ["2025-01", 93596], ["2025-02", 91971], ["2025-03", 132145], ["2025-04", 101717], ["2025-05", 121978], ["2025-06", 96936], ["2025-07", 92794], ["2025-08", 92757], ["2025-09", 115733], ["2025-10", 158678], ["2025-11", 164728], ["2025-12", 167920]], "forecast": [["2026-01", 114218, 86322, 142113], ["2026-02", 109334, 82631, 136036], ["2026-03", 127864, 96636, 159092]]}, {"name": "Furniture", "history": [["2022-01", 22732], ["2022-02", 21378], ["2022-03", 39859], ["2022-04", 35815], ["2022-05", 50878], ["2022-06", 37779], ["2022-07", 32983], ["2022-08", 47228], ["2022-09", 41501], ["2022-10", 69769], ["2022-11", 63755], ["2022-12", 55410], ["2023-01", 26335], ["2023-02", 31407], ["2023-03", 46585], ["2023-04", 37587], ["2023-05", 32278], ["2023-06", 36164], ["2023-07", 26030], ["2023-08", 42894], ["2023-09", 35039], ["2023-10", 46986], ["2023-11", 55399], ["2023-12", 68733], ["2024-01", 40785], ["2024-02", 33569], ["2024-03", 39487], ["2024-04", 26905], ["2024-05", 39345], ["2024-06", 31276], ["2024-07", 31514], ["2024-08", 29758], ["2024-09", 36161], ["2024-10", 35479], ["2024-11", 50155], ["2024-12", 65642], ["2025-01", 30716], ["2025-02", 35605], ["2025-03", 55785], ["2025-04", 52958], ["2025-05", 30775], ["2025-06", 36052], ["2025-07", 31094], ["2025-08", 43993], ["2025-09", 53000], ["2025-10", 49001], ["2025-11", 45314], ["2025-12", 57251]], "forecast": [["2026-01", 44961, 32787, 57136], ["2026-02", 39042, 28471, 49613], ["2026-03", 44706, 32601, 56811]]}, {"name": "Office Supplies", "history": [["2022-01", 10474], ["2022-02", 14240], ["2022-03", 16176], ["2022-04", 14900], ["2022-05", 12316], ["2022-06", 16035], ["2022-07", 16294], ["2022-08", 14684], ["2022-09", 12823], ["2022-10", 13857], ["2022-11", 19697], ["2022-12", 26082], ["2023-01", 14472], ["2023-02", 10666], ["2023-03", 16560], ["2023-04", 12428], ["2023-05", 19310], ["2023-06", 17301], ["2023-07", 13822], ["2023-08", 11800], ["2023-09", 19521], ["2023-10", 15972], ["2023-11", 24670], ["2023-12", 19520], ["2024-01", 15381], ["2024-02", 10590], ["2024-03", 13900], ["2024-04", 17092], ["2024-05", 11724], ["2024-06", 9014], ["2024-07", 17223], ["2024-08", 8416], ["2024-09", 13296], ["2024-10", 13374], ["2024-11", 18419], ["2024-12", 16431], ["2025-01", 11535], ["2025-02", 15220], ["2025-03", 14566], ["2025-04", 18084], ["2025-05", 15201], ["2025-06", 16620], ["2025-07", 12899], ["2025-08", 16387], ["2025-09", 10487], ["2025-10", 17066], ["2025-11", 16685], ["2025-12", 28547]], "forecast": [["2026-01", 16897, 11860, 21934], ["2026-02", 15234, 10693, 19775], ["2026-03", 16840, 11820, 21860]]}]</script>
+
+  </main>
+  <footer><p>Made by Keshav Thapa. The sales data is a sample set of 18,000 orders, not a real company.</p></footer>
+  <script type="module" src="/live/sales/static/js/chart.js"></script>
+</body>
+</html>

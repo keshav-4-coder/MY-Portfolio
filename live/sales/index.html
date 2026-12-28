@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalesML | Sales forecast</title>
+  <meta name="description" content="Forecasts the next three months of sales, and shows how often it has been wrong.">
+  <link rel="icon" type="image/svg+xml" href="/live/sales/static/mark.svg">
+  <link rel="stylesheet" href="/live/sales/static/css/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/live/sales/"><img src="/live/sales/static/mark.svg" width="28" height="28" alt="">SalesML</a>
+    <nav aria-label="Main">
+      
+      <a href="/live/sales/" aria-current="page">Overview</a>
+      <a href="/live/sales/forecast/" >Forecast</a>
+      <a href="/live/sales/data/" >Data</a>
+      
+      
+    </nav>
+  </header>
+  <main>
+    
+    
+<section class="band">
+  <h1>The next three months should bring in about $566,975.</h1>
+  <p class="lead">That’s 9% more than the same months last year. The shaded range has covered about eight in ten past results.</p>
+  <div class="chart big" data-chart="chart" data-index="0"></div>
+  <p><a href="/live/sales/forecast/">See each category and how the forecast was tested</a></p>
+</section>
+
+<section class="band" id="history">
+  <h2>What has sold so far</h2>
+  <form class="filters" action="#history">
+    
+    <div class="field"><label for="f-year">Year</label>
+      <select id="f-year" name="year"><option value="">All</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></div>
+    
+    <div class="field"><label for="f-category">Category</label>
+      <select id="f-category" name="category"><option value="">All</option><option>Appliances</option><option>Electronics</option><option>Furniture</option><option>Office Supplies</option></select></div>
+    
+    <div class="field"><label for="f-country">Country</label>
+      <select id="f-country" name="country"><option value="">All</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>United Kingdom</option><option>United States</option></select></div>
+    
+    <div class="field"><label for="f-channel">Channel</label>
+      <select id="f-channel" name="channel"><option value="">All</option><option>B2B Portal</option><option>Online</option><option>Phone Order</option><option>Retail Store</option></select></div>
+    
+    <button class="button">Show</button>
+    
+  </form>
+  
+  <dl class="facts">
+    <div><dt>Sales</dt><dd>$8,234,091</dd></div>
+    <div><dt>Profit</dt><dd>$1,645,439</dd></div>
+    <div><dt>Margin</dt><dd>20.0%</dd></div>
+    <div><dt>Orders</dt><dd>14,541</dd></div>
+  </dl>
+  <div class="breakdowns">
+    
+    <table class="bars"><caption>By category</caption><tbody>
+      <tr><th scope="row">Electronics</th><td><span class="bar" style="--w:100.0%"></span></td><td>$4,922,081</td></tr><tr><th scope="row">Furniture</th><td><span class="bar" style="--w:40.4%"></span></td><td>$1,986,145</td></tr><tr><th scope="row">Office Supplies</th><td><span class="bar" style="--w:15.1%"></span></td><td>$741,775</td></tr><tr><th scope="row">Appliances</th><td><span class="bar" style="--w:11.9%"></span></td><td>$584,089</td></tr>
+    </tbody></table>
+    
+    <table class="bars"><caption>By country</caption><tbody>
+      <tr><th scope="row">United States</th><td><span class="bar" style="--w:100.0%"></span></td><td>$3,503,886</td></tr><tr><th scope="row">United Kingdom</th><td><span class="bar" style="--w:37.9%"></span></td><td>$1,326,892</td></tr><tr><th scope="row">Canada</th><td><span class="bar" style="--w:34.2%"></span></td><td>$1,199,510</td></tr><tr><th scope="row">Germany</th><td><span class="bar" style="--w:27.5%"></span></td><td>$965,192</td></tr><tr><th scope="row">France</th><td><span class="bar" style="--w:20.7%"></span></td><td>$725,735</td></tr><tr><th scope="row">Australia</th><td><span class="bar" style="--w:14.6%"></span></td><td>$512,876</td></tr>
+    </tbody></table>
+    
+    <table class="bars"><caption>Best-selling products</caption><tbody>
+      <tr><th scope="row">AeroBook 14 Laptop</th><td><span class="bar" style="--w:100.0%"></span></td><td>$1,382,382</td></tr><tr><th scope="row">ProBook 16 Laptop</th><td><span class="bar" style="--w:97.4%"></span></td><td>$1,346,439</td></tr><tr><th scope="row">EdgeTab 11 Tablet</th><td><span class="bar" style="--w:48.9%"></span></td><td>$675,691</td></tr><tr><th scope="row">Standing Desk</th><td><span class="bar" style="--w:42.6%"></span></td><td>$588,721</td></tr><tr><th scope="row">Meeting Table</th><td><span class="bar" style="--w:38.4%"></span></td><td>$530,253</td></tr><tr><th scope="row">Vision 27 Monitor</th><td><span class="bar" style="--w:33.0%"></span></td><td>$455,769</td></tr>
+    </tbody></table>
+    
+    <table class="bars"><caption>By sales channel</caption><tbody>
+      <tr><th scope="row">Online</th><td><span class="bar" style="--w:100.0%"></span></td><td>$3,112,092</td></tr><tr><th scope="row">Retail Store</th><td><span class="bar" style="--w:78.7%"></span></td><td>$2,449,189</td></tr><tr><th scope="row">B2B Portal</th><td><span class="bar" style="--w:68.2%"></span></td><td>$2,121,499</td></tr><tr><th scope="row">Phone Order</th><td><span class="bar" style="--w:17.7%"></span></td><td>$551,310</td></tr>
+    </tbody></table>
+    
+  </div>
+  
+</section>
+<script id="chart" type="application/json">[{"name": "All", "history": [["2022-01", 95724], ["2022-02", 116198], ["2022-03", 148821], ["2022-04", 154377], ["2022-05", 200367], ["2022-06", 148488], ["2022-07", 160081], ["2022-08", 173066], ["2022-09", 142253], ["2022-10", 234249], ["2022-11", 228789], ["2022-12", 206231], ["2023-01", 128540], ["2023-02", 114357], ["2023-03", 184106], ["2023-04", 175085], ["2023-05", 178423], ["2023-06", 148127], ["2023-07", 149792], ["2023-08", 150513], ["2023-09", 140593], ["2023-10", 179265], ["2023-11", 229746], ["2023-12", 242806], ["2024-01", 122958], ["2024-02", 115767], ["2024-03", 165904], ["2024-04", 140890], ["2024-05", 151540], ["2024-06", 130089], ["2024-07", 155147], ["2024-08", 154208], ["2024-09", 148600], ["2024-10", 175184], ["2024-11", 214416], ["2024-12", 230505], ["2025-01", 149381], ["2025-02", 153970], ["2025-03", 214619], ["2025-04", 185566], ["2025-05", 177941], ["2025-06", 156229], ["2025-07", 151299], ["2025-08", 165083], ["2025-09", 188453], ["2025-10", 242989], ["2025-11", 244009], ["2025-12", 269348]], "forecast": [["2026-01", 188837, 152077, 225597], ["2026-02", 175512, 141346, 209679], ["2026-03", 202626, 163182, 242070]]}]</script>
+
+  </main>
+  <footer><p>Made by Keshav Thapa. The sales data is a sample set of 18,000 orders, not a real company.</p></footer>
+  <script type="module" src="/live/sales/static/js/chart.js"></script>
+<script src="/live/sales/filter.js" type="module"></script>
+</body>
+</html>

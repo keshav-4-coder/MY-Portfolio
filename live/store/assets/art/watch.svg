@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" shape-rendering="geometricPrecision"><defs>
+<pattern id="a" width="6" height="6" patternUnits="userSpaceOnUse"><path fill="#161616" d="M0 0h2v2H0zM3 3h2v2H3z"/></pattern>
+<pattern id="b" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#161616" d="M0 0h2v2H0zM4 4h2v2H4z"/></pattern>
+<pattern id="c" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="#161616" d="M0 0h2v2H0zM2 2h2v2H2z"/></pattern>
+</defs><path d="M96 22h48l6 38H90zM90 142h60l-6 38H96z" fill="#fff" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 25h42l4 32H95zM95 145h50l-4 32H99z" fill="url(#c)" stroke="none"/><rect x="80" y="56" width="80" height="90" rx="19" fill="#fff" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="90" y="66" width="60" height="70" rx="11" fill="url(#b)" stroke="none"/><path d="M120 82v22l15 9" fill="none" stroke="#161616" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="162" y="90" width="7" height="18" rx="3" fill="#c4161c"/></svg>

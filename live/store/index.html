@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronic Store, running in your browser</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../demo.css">
+  <script>if (self !== top) document.documentElement.classList.add('framed')</script>
+  <script type="module" src="run.js"></script>
+</head>
+<body class="store">
+  <header>
+    <h1>Electronic Store</h1>
+    <a href="/">Back to the portfolio</a>
+  </header>
+  <nav aria-label="Look around as">
+    <button type="button" id="back" disabled>Back</button>
+    <span>Look around as</span>
+    <button type="button" data-as="" aria-pressed="true">Visitor</button>
+    <button type="button" data-as="buyer@example.com">Buyer</button>
+    <button type="button" data-as="seller1@example.com">Seller</button>
+    <button type="button" data-as="office@example.com">Shop office</button>
+  </nav>
+  <main><iframe title="Electronic Store"></iframe></main>
+  <p id="state" role="status">Starting PHP (18 MB, first visit only)</p>
+</body>
+</html>
