@@ -7,7 +7,7 @@ try {
   // The window is 1240 by 780. A smaller screen scrolls.
   cheerpjCreateDisplay(Math.max(1240, desk.clientWidth), Math.max(780, desk.clientHeight), desk)
   new MutationObserver((_, watcher) => {
-    if (!desk.textContent.includes('Bookings')) return
+    if (!desk.textContent.includes('Flight booking')) return
     state.hidden = true
     watcher.disconnect()
   }).observe(desk, { childList: true, subtree: true, characterData: true })

@@ -2,9 +2,8 @@
 
 export const person = {
   name: ['Keshav', 'Thapa', 'Xetri'],
-  intro:
-    'I’m a Computer Science with AI undergraduate in Kathmandu. I build web apps, machine learning pipelines and connected devices.',
-  looking: 'I’m looking for an internship in software development or AI and automation.',
+  intro: 'I take AI from raw data to a product people can open and use.',
+  now: 'Computer Science with AI student in Kathmandu. Interning now, and open to remote and freelance work.',
   email: 'keshavthapa1100@gmail.com',
   phone: '+977 9761583676',
   github: 'https://github.com/keshav-4-coder',
@@ -14,118 +13,138 @@ export const person = {
 
 const repo = (name) => `${person.github}/${name}`
 
-export const khata = {
-  title: 'Khata',
-  summary:
-    'Many small shops in Nepal sell on credit and track it in a paper notebook. Khata replaces the notebook. It records sales, credit, payments and stock together, and shows the shopkeeper who to remind first.',
-  points: [
-    ['Balances can’t drift.', 'Each one is added up from its ledger entries every time, never stored.'],
-    ['No rounding errors.', 'Money is kept as whole paisa, not decimals.'],
-    ['Two sales at once are safe.', 'The customer’s row is locked while the credit limit is checked.'],
-  ],
-  stack: 'Next.js, TypeScript, PostgreSQL, Prisma, Tailwind CSS',
-  code: repo('khata'),
-  screens: [
-    { id: 'today', label: 'Today', src: '/khata-today.webp', alt: 'Khata’s Today screen: total owed, how old the debts are, and a list of customers to remind.' },
-    { id: 'customer', label: 'Customer ledger', src: '/khata-customer.webp', alt: 'A customer’s ledger in Khata, with each sale and payment and the running balance.' },
-    { id: 'sale', label: 'New sale', src: '/khata-sale.webp', alt: 'Khata’s New sale screen, with items, the amount paid and the amount on credit.' },
-  ],
-}
-
-export const teamApps = [
+// run: opens in the glass window on the page. site: opens in a new tab.
+export const projects = [
   {
-    title: 'Career Guidance with AI',
-    summary:
-      'Students finishing +2 tell an AI mentor what they enjoy. It asks questions, then marks out a trail with steps and realistic times that they can save and tick off.',
-    role: 'I was the full-stack developer in a team of three, with Aashish Shrestha and Bidhan K.C.',
-    stack: 'React, Django, Claude API',
-    code: repo('CARRIER-GUIDENCE-WITH-AI'),
-    image: { src: '/career.webp', alt: 'A chat with the AI mentor beside a trail towards becoming a cybersecurity analyst.' },
+    id: 'store',
+    title: 'Electronic Store',
+    text: 'A whole shop with a buyer’s side, a seller’s side and an office. Step into each one, place an order, then pack it and send it. The shop you open is yours alone.',
+    points: ['The real PHP app runs inside your browser, with its own database.'],
+    stack: 'PHP, SQLite or MySQL, WebAssembly',
+    code: repo('Electronic_Store'),
+    run: '/live/store/',
+    image: '/store.webp',
+    alt: 'The Electronic Store, with drawn products and large prices on grey shelf labels.',
   },
   {
-    title: 'Interview Prep with AI',
-    summary:
-      'Gemini asks interview questions for the role you want. Answer out loud or by typing, then read what worked and what to change, like notes in the margin.',
-    role: 'I worked on the front end with Aashish Shrestha. Kishan Chaudhary and Anil Bohara built the back end.',
-    stack: 'Django, JavaScript, Gemini API',
-    code: repo('Interview-Prepare-with-AI'),
-    image: { src: '/interview.webp', alt: 'A report on a practice interview, with a score, the spoken answer and notes beside it.' },
-  },
-]
-
-export const pipelines = [
-  {
-    title: 'Car price prediction',
-    summary:
-      'An automated pipeline that trains a price model on 19,237 car listings, serves it as an API and watches it for drift. The model reaches an R² of about 0.82.',
-    steps: [
-      ['Ingest', 'Load the listings'],
-      ['Prepare', 'Clean the data'],
-      ['Train', 'XGBoost, MLflow'],
-      ['Serve', 'FastAPI'],
-      ['Watch', 'Evidently AI'],
-    ],
-    note: 'Airflow runs the sequence, the data sits in MariaDB and Redis, and it all ships in Docker.',
-  },
-  {
-    title: 'Smart dustbin',
-    summary:
-      'Put rubbish on the tray and it sorts organic from inorganic by itself. Needles, glass and batteries are flagged as hazards on a live dashboard.',
-    steps: [
-      ['See', 'Webcam, OpenCV'],
-      ['Decide', 'CLIP model'],
-      ['Turn', 'Arduino, servo'],
-      ['Tip', 'Second servo'],
-    ],
-    code: repo('Waste-Detection-'),
-    demo: 'https://keshav-4-coder.github.io/Waste-Detection-/',
-  },
-]
-
-export const moreWork = [
-  {
+    id: 'lane',
     title: 'Lane detection',
-    text: 'Marks the lane lines in a road photo and shows where the car sits between them. The network runs in your browser. Jibachh Yadav trained it, and I built the dashboard and the demo.',
-    stack: 'Python, Streamlit, ONNX Runtime Web',
+    text: 'Give it a photo from inside a car. A neural network marks the lane lines and shows where the car sits between them.',
+    points: ['The network runs on your device, so the photo is never uploaded.', 'Jibachh Yadav trained it. I built the dashboard and this demo.'],
+    stack: 'Python, OpenCV, Streamlit, ONNX Runtime',
     code: repo('Automatic-lane-detection-'),
-    demo: 'https://keshav-4-coder.github.io/Automatic-lane-detection-/',
-    image: { src: '/lane.webp', alt: 'A highway photo with its lane lines marked, beside a drawing of the car centred in its lane.' },
+    run: 'https://keshav-4-coder.github.io/Automatic-lane-detection-/',
+    image: '/lane.webp',
+    alt: 'A highway photo with its lane lines marked, beside a drawing of the car centred in its lane.',
   },
   {
+    id: 'dustbin',
+    title: 'Smart dustbin',
+    text: 'Put waste on the tray. It decides what it is, turns, and tips it into the organic or inorganic side. Needles, glass and batteries are flagged.',
+    points: ['Webcam, laptop and Arduino work together, with two servos moving the tray.', 'It knows 44 kinds of waste without any training, using CLIP.'],
+    stack: 'Python, OpenCV, CLIP, Arduino',
+    code: repo('Waste-Detection-'),
+    run: 'https://keshav-4-coder.github.io/Waste-Detection-/',
+    image: '/dustbin.webp',
+    alt: 'A tray between an organic bin and an inorganic bin.',
+  },
+  {
+    id: 'sales',
     title: 'SalesML',
-    text: 'Forecasts the next three months of sales, and shows how often it has been right. Over 22 past tests it missed by 12.2% on average, against 13.5% for repeating last year.',
+    text: 'Forecasts the next three months of sales, and shows how often it has been right.',
+    points: ['Over 22 past tests it missed by 12.2% on average, against 13.5% for repeating last year.'],
     stack: 'Django, scikit-learn, pandas',
     code: repo('Sales-Ml-Django-Project'),
-    image: { src: '/sales.webp', alt: 'A SalesML forecast for the next three months, drawn after several years of monthly sales.' },
+    run: '/live/sales/',
+    image: '/sales.webp',
+    alt: 'A SalesML forecast for the next three months, drawn after several years of monthly sales.',
   },
   {
-    title: 'Electronic Store',
-    text: 'A shop with its own pages for buyers, sellers and the office, from the cart to the doorstep. The shelves look like electronic price labels.',
-    stack: 'PHP, MySQL or SQLite',
-    code: repo('Electronic_Store'),
-    image: { src: '/store.webp', alt: 'The Electronic Store, with drawn products and large prices on grey shelf labels.' },
+    id: 'khata',
+    title: 'Khata',
+    text: 'Many small shops in Nepal sell on credit and track it in a paper notebook. Khata replaces the notebook with sales, credit, payments and stock in one place, and shows who to remind first.',
+    points: [
+      'Balances are added up from the ledger every time, so they can’t drift.',
+      'Money is kept as whole paisa, so nothing is lost in rounding.',
+      'Two sales at once are safe, because the customer’s row is locked.',
+    ],
+    stack: 'Next.js, TypeScript, PostgreSQL, Prisma',
+    code: repo('khata'),
+    image: '/khata-today.webp',
+    alt: 'Khata’s Today screen: total owed, how old the debts are, and a list of customers to remind.',
   },
   {
-    title: 'Sound Garage',
-    text: 'A music shop where every picture is an instrument you can play. The browser makes each sound, so there are no recordings to download.',
-    stack: 'JavaScript, Web Audio, SVG',
-    code: repo('Online-Musical-Instrument-Store'),
-    image: { src: '/music.webp', alt: 'A painted harmonium and sarangi from Sound Garage, each with its price.' },
+    id: 'career',
+    title: 'Career Guidance with AI',
+    text: 'Students finishing +2 tell an AI mentor what they enjoy. It asks questions, then marks out a trail with steps and realistic times that they can save and tick off.',
+    points: ['I was the full-stack developer in a team of three, with Aashish Shrestha and Bidhan K.C.'],
+    stack: 'React, Django, Claude API',
+    code: repo('CARRIER-GUIDENCE-WITH-AI'),
+    image: '/career.webp',
+    alt: 'A chat with the AI mentor beside a trail towards becoming a cybersecurity analyst.',
   },
   {
+    id: 'interview',
+    title: 'Interview Prep with AI',
+    text: 'Gemini asks interview questions for the role you want. Answer out loud or by typing, then read what worked and what to change, like notes in the margin.',
+    points: ['I worked on the front end with Aashish Shrestha. Kishan Chaudhary and Anil Bohara built the back end.'],
+    stack: 'Django, JavaScript, Gemini API',
+    code: repo('Interview-Prepare-with-AI'),
+    image: '/interview.webp',
+    alt: 'A report on a practice interview, with a score, the spoken answer and notes beside it.',
+  },
+  {
+    id: 'flight',
     title: 'Flight booking system',
-    text: 'A booking desk for a small airline, styled after an Airbus flight deck. Pick a flight, click a seat, book it. The first version was written with Aashish Shrestha.',
+    text: 'A booking desk for a small airline, styled after an Airbus flight deck. Pick a flight, click a seat, book it.',
+    points: ['The real Java desktop app runs in your browser. The first start takes a little while.', 'The first version was written with Aashish Shrestha.'],
     stack: 'Java, Swing',
     code: repo('Flight_Management_System'),
-    image: { src: '/flight.webp', alt: 'A list of flights beside the seat map of a plane, with one seat picked.' },
+    run: '/live/flight/',
+    image: '/flight.webp',
+    alt: 'A list of flights beside the seat map of a plane, with one seat picked.',
   },
   {
-    title: 'Hospital management system',
+    id: 'hospital',
+    title: 'Hospital management',
     text: 'Patients, doctors and appointments in a terminal, by keyboard or mouse. It only offers times when both the doctor and the patient are free.',
+    points: ['The real Python terminal app runs in your browser, with made-up patients.'],
     stack: 'Python, Textual, SQLite',
     code: repo('Hospital-Management-System'),
-    image: { src: '/hospital.webp', alt: 'A terminal window listing patients with their illness, doctor and next appointment.' },
+    run: '/live/hospital/',
+    image: '/hospital.webp',
+    alt: 'A terminal window listing patients with their illness, doctor and next appointment.',
   },
+  {
+    id: 'music',
+    title: 'Sound Garage',
+    text: 'A music shop where every picture is an instrument you can play, from the madal to the sarangi. Turn your sound on.',
+    points: ['The browser makes every sound, so there are no recordings to download.'],
+    stack: 'JavaScript, Web Audio, SVG',
+    code: repo('Online-Musical-Instrument-Store'),
+    run: '/live/sound-garage/',
+    image: '/music.webp',
+    alt: 'A painted harmonium and sarangi from Sound Garage, each with its price.',
+  },
+]
+
+export const pipeline = {
+  title: 'What happens around a model',
+  text: 'Training is one step of five. My car price project runs all of them by itself: 19,237 listings go in, a price comes out of an API, and the model is watched in case the market moves. It explains about 82% of the differences in price.',
+  steps: [
+    ['Collect', 'Load the listings', 'MariaDB'],
+    ['Clean', 'Fix and reshape', 'pandas'],
+    ['Train', 'Compare every run', 'XGBoost, MLflow'],
+    ['Serve', 'Answer with a price', 'FastAPI, Redis'],
+    ['Watch', 'Notice when it drifts', 'Evidently AI'],
+  ],
+  note: 'Airflow runs the sequence and Docker carries it anywhere.',
+}
+
+export const road = [
+  ['Now', 'Studying Computer Science with AI, interning, and building things that run.'],
+  ['2027', 'Graduate. Put Khata in front of real shops, then train, serve and watch my own models inside it.'],
+  ['2028', 'Work as an AI engineer who owns the whole path: the data, the model, the product, and what happens after launch.'],
 ]
 
 export const education = [

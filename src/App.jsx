@@ -1,52 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import Logo from './Logo.jsx'
+import { about, certifications, education, person, pipeline, projects, road, skills } from './content.js'
+import { startGlass } from './glass.js'
 import { startLight } from './light.js'
-import {
-  about,
-  certifications,
-  education,
-  khata,
-  moreWork,
-  person,
-  pipelines,
-  skills,
-  teamApps,
-} from './content.js'
 
 const outside = { target: '_blank', rel: 'noopener noreferrer' }
 
-// The soft light around a [data-lit] frame
-const Glow = () => <span className="glow" aria-hidden="true" />
-
-function CodeLink({ href, name }) {
-  return (
-    <a className="text-link" href={href} {...outside}>
-      View the code<span className="sr-only"> for {name} on GitHub</span>
-    </a>
-  )
-}
-
-function Links({ item }) {
-  return (
-    <p className="links">
-      {item.demo && (
-        <a className="text-link" href={item.demo} {...outside}>
-          Try it live<span className="sr-only">: {item.title}</span>
-        </a>
-      )}
-      <CodeLink href={item.code} name={item.title} />
-    </p>
-  )
+/** Cross-fades between two states where the browser can. */
+function blend(change) {
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+  document.startViewTransition(() => flushSync(change))
 }
 
 function Header() {
   return (
-    <header className="top">
+    <header className="top glass" data-lit>
       <a className="home" href="#top" aria-label="Keshav Thapa Xetri, back to top">
         <Logo />
       </a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
+        <a href="#next">Plan</a>
         <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -55,34 +30,50 @@ function Header() {
 }
 
 function Hero() {
+  const canvas = useRef(null)
+  const photo = useRef(null)
+  const [glass, setGlass] = useState(false)
+
+  useEffect(() => {
+    let stop
+    let gone = false
+    photo.current.decode().then(() => {
+      if (gone) return
+      stop = startGlass(canvas.current, photo.current)
+      setGlass(Boolean(stop))
+    }, () => {})
+    return () => {
+      gone = true
+      stop?.()
+    }
+  }, [])
+
   return (
-    <section className="hero" id="top">
+    <section className={glass ? 'hero has-glass' : 'hero'} id="top">
+      <canvas ref={canvas} aria-hidden="true" />
+      <img
+        ref={photo}
+        className="portrait"
+        src="/portrait.webp"
+        width="970"
+        height="1194"
+        alt="Keshav in a black suit and an open white shirt"
+        fetchPriority="high"
+      />
       <h1>
         {person.name.map((word) => (
           <span key={word}>{word} </span>
         ))}
       </h1>
-      <div className="portrait" data-lit>
-        <Glow />
-        <img
-          src="/portrait.webp"
-          width="970"
-          height="1194"
-          alt="Keshav in a black suit and an open white shirt"
-          fetchPriority="high"
-        />
-        <div className="rim" aria-hidden="true" />
-      </div>
       <div className="intro">
-        <p>{person.intro}</p>
-        <p>{person.looking}</p>
+        <p className="lead">{person.intro}</p>
+        <p>{person.now}</p>
         <div className="actions">
-          <a className="button" href={person.cv} download>
-            Download CV
+          <a className="button" href="#projects">
+            Run my projects
           </a>
-          <a className="button quiet" data-lit href="#contact">
-            <Glow />
-            Contact me
+          <a className="button glass" data-lit href={person.cv} download>
+            Download CV
           </a>
         </div>
       </div>
@@ -90,148 +81,175 @@ function Hero() {
   )
 }
 
-function Khata() {
-  const [shown, setShown] = useState(0)
+function Stage() {
+  const [picked, setPicked] = useState(0)
+  const [running, setRunning] = useState(false)
+  const [full, setFull] = useState(false)
   const tabs = useRef([])
+  const close = useRef(null)
+  const project = projects[picked]
 
+  const pick = (index) =>
+    blend(() => {
+      setPicked(index)
+      setRunning(false)
+      setFull(false)
+    })
+  const run = () => {
+    setRunning(true)
+    setFull(window.innerWidth < 860)
+  }
+  const stop = () => {
+    setRunning(false)
+    setFull(false)
+  }
   const onKeyDown = (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key]
     if (!step) return
     event.preventDefault()
-    const next = (shown + step + khata.screens.length) % khata.screens.length
-    setShown(next)
+    const next = (picked + step + projects.length) % projects.length
+    pick(next)
     tabs.current[next].focus()
   }
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('locked', full)
+    if (!full) return
+    close.current?.focus()
+    const leave = (event) => event.key === 'Escape' && setFull(false)
+    window.addEventListener('keydown', leave)
+    return () => window.removeEventListener('keydown', leave)
+  }, [full])
+
   return (
-    <article className="khata">
-      <div className="khata-text">
-        <h3>{khata.title}</h3>
-        <p className="lead">{khata.summary}</p>
-        <dl>
-          {khata.points.map(([claim, how]) => (
-            <div key={claim}>
-              <dt>{claim}</dt>
-              <dd>{how}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="stack">Built with {khata.stack}</p>
-        <CodeLink href={khata.code} name={khata.title} />
-      </div>
-      <div className="khata-screens">
-        <div className="frame shot" data-lit>
-          <Glow />
-          {khata.screens.map((screen, i) => (
-            <img
-              key={screen.id}
-              id={`screen-${screen.id}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${screen.id}`}
-              hidden={i !== shown}
-              src={screen.src}
-              alt={screen.alt}
-              width="1280"
-              height="860"
-              loading="lazy"
-            />
-          ))}
+    <section className="projects" id="projects">
+      <h2>Projects you can run</h2>
+      <p className="under">Pick one marked Live and press Run. It opens in this window, on this page.</p>
+
+      <div className="stage">
+        <div className={`window glass${running ? ' running' : ''}${full ? ' full' : ''}`} data-lit>
+          <div className="bar">
+            <strong>{project.title}</strong>
+            {running && (
+              <span>
+                <button type="button" onClick={() => setFull(!full)}>
+                  {full ? 'Smaller' : 'Full screen'}
+                </button>
+                <button type="button" ref={close} onClick={stop}>
+                  Close
+                </button>
+              </span>
+            )}
+          </div>
+          <div className="screen">
+            {running ? (
+              <iframe key={project.id} src={project.run} title={`${project.title}, running`} allow="autoplay; camera" />
+            ) : (
+              <>
+                <img src={project.image} alt={project.alt} width="1100" height="690" loading="lazy" />
+                {project.run && (
+                  <button type="button" className="run" onClick={run}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+                    </svg>
+                    Run<span className="sr-only"> {project.title}</span>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
         </div>
-        <div className="tabs" role="tablist" aria-label="Khata screens" onKeyDown={onKeyDown}>
-          {khata.screens.map((screen, i) => (
+
+        <div className="rack" role="tablist" aria-label="Projects" aria-orientation="vertical" onKeyDown={onKeyDown}>
+          {projects.map((item, i) => (
             <button
-              key={screen.id}
+              key={item.id}
               ref={(el) => {
                 tabs.current[i] = el
               }}
-              id={`tab-${screen.id}`}
+              id={`tab-${item.id}`}
               type="button"
               role="tab"
-              aria-selected={i === shown}
-              aria-controls={`screen-${screen.id}`}
-              tabIndex={i === shown ? 0 : -1}
-              onClick={() => setShown(i)}
+              aria-selected={i === picked}
+              aria-controls={`project-${item.id}`}
+              tabIndex={i === picked ? 0 : -1}
+              onClick={() => pick(i)}
             >
-              {screen.label}
+              {item.title}
+              {(item.run || item.site) && <i>Live</i>}
             </button>
           ))}
         </div>
+
+        {projects.map((item, i) => (
+          <article key={item.id} id={`project-${item.id}`} role="tabpanel" aria-labelledby={`tab-${item.id}`} hidden={i !== picked}>
+            <div>
+              <h3>{item.title}</h3>
+              <p className="lead">{item.text}</p>
+            </div>
+            <div>
+              <ul>
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="stack">Built with {item.stack}</p>
+              <p className="links">
+                {item.site && (
+                  <a className="text-link" href={item.site} {...outside}>
+                    Open the live site<span className="sr-only"> of {item.title}</span>
+                  </a>
+                )}
+                <a className="text-link" href={item.code} {...outside}>
+                  View the code<span className="sr-only"> for {item.title} on GitHub</span>
+                </a>
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
-    </article>
+    </section>
   )
 }
 
-function TeamApp({ app }) {
+function Pipeline() {
   return (
-    <article className="team-app">
-      <div className="frame shot" data-lit>
-        <Glow />
-        <img src={app.image.src} alt={app.image.alt} width="1100" height="696" loading="lazy" />
-      </div>
-      <h3>{app.title}</h3>
-      <p>{app.summary}</p>
-      <p className="role">{app.role}</p>
-      <p className="stack">Built with {app.stack}</p>
-      <CodeLink href={app.code} name={app.title} />
-    </article>
-  )
-}
-
-function Pipeline({ item }) {
-  return (
-    <article className="pipeline frame" data-lit>
-      <Glow />
-      <h3>{item.title}</h3>
-      <p>{item.summary}</p>
+    <section className="pipeline" id="how">
+      <h2>{pipeline.title}</h2>
+      <p className="under">{pipeline.text}</p>
       <ol>
-        {item.steps.map(([step, tool]) => (
+        {pipeline.steps.map(([step, what, tool]) => (
           <li key={step}>
-            <strong>{step}</strong>
-            <span>{tool}</span>
+            <h3>{step}</h3>
+            <p>{what}</p>
+            <p className="stack">{tool}</p>
           </li>
         ))}
       </ol>
-      {item.note && <p className="stack">{item.note}</p>}
-      {item.code && <Links item={item} />}
-    </article>
+      <p className="stack">{pipeline.note}</p>
+    </section>
   )
 }
 
-function Projects() {
+function Road() {
   return (
-    <section className="projects" id="projects">
-      <h2>Projects</h2>
-      <Khata />
-      <div className="team-apps">
-        {teamApps.map((app) => (
-          <TeamApp key={app.title} app={app} />
-        ))}
-      </div>
-      <div className="pipelines">
-        {pipelines.map((item) => (
-          <Pipeline key={item.title} item={item} />
-        ))}
-      </div>
-      <h3 className="more-title">More projects</h3>
-      <ul className="more">
-        {moreWork.map((item) => (
-          <li key={item.title}>
-            <img src={item.image.src} alt={item.image.alt} width="900" height="542" loading="lazy" />
-            <h4>{item.title}</h4>
-            <p>{item.text}</p>
-            <p className="stack">Built with {item.stack}</p>
-            <Links item={item} />
+    <section className="road" id="next">
+      <h2>Where this is going</h2>
+      <ol>
+        {road.map(([when, what], i) => (
+          <li key={when} className={i === 0 ? 'glass here' : 'planned'} data-lit={i === 0 ? '' : undefined}>
+            <h3>{when}</h3>
+            <p>{what}</p>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   )
 }
 
 function Sheet() {
   return (
-    <section className="sheet frame" id="cv" data-lit>
-      <Glow />
+    <section className="sheet" id="cv">
       <div className="sheet-head">
         <h2>CV</h2>
         <a className="button dark" href={person.cv} download>
@@ -299,29 +317,29 @@ function Contact() {
           <p key={text}>{text}</p>
         ))}
       </div>
-      <div className="reach frame" data-lit>
-        <Glow />
-        <h2>Write to me</h2>
-        <a className="email" href={`mailto:${person.email}`}>
-          {person.email}
-        </a>
-        <div className="actions">
-          <button className="button" type="button" onClick={copy}>
-            <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
-          </button>
-          <a className="button quiet" data-lit href={`tel:${person.phone.replace(/\s/g, '')}`}>
-            <Glow />
-            Call {person.phone}
+      <div className="slab glass" data-lit>
+        <div className="inner" data-lit>
+          <h2>Write to me</h2>
+          <a className="email" href={`mailto:${person.email}`}>
+            {person.email}
           </a>
+          <div className="actions">
+            <button className="button" type="button" onClick={copy}>
+              <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
+            </button>
+            <a className="button glass" data-lit href={`tel:${person.phone.replace(/\s/g, '')}`}>
+              Call {person.phone}
+            </a>
+          </div>
+          <p className="links">
+            <a className="text-link" href={person.linkedin} {...outside}>
+              LinkedIn
+            </a>
+            <a className="text-link" href={person.github} {...outside}>
+              GitHub
+            </a>
+          </p>
         </div>
-        <p className="elsewhere">
-          <a className="text-link" href={person.linkedin} {...outside}>
-            LinkedIn
-          </a>
-          <a className="text-link" href={person.github} {...outside}>
-            GitHub
-          </a>
-        </p>
       </div>
     </section>
   )
@@ -335,11 +353,17 @@ export default function App() {
       <a className="skip" href="#projects">
         Skip to projects
       </a>
-      <div className="lamp" aria-hidden="true" />
+      <div className="rig" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <Header />
       <main>
         <Hero />
-        <Projects />
+        <Stage />
+        <Pipeline />
+        <Road />
         <Sheet />
         <Contact />
       </main>

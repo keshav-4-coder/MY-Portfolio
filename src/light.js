@@ -1,10 +1,9 @@
-// One light for the whole page.
+// One light for every glass edge on the page.
 // It follows the mouse or a finger. Otherwise scrolling carries it from side to side,
-// so borders brighten as you pass them on a phone too.
+// so edges brighten as you pass them on a phone too.
 // Each [data-lit] element gets the light's position in its own coordinates (--x, --y).
 
 export function startLight() {
-  const root = document.documentElement
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const hero = document.querySelector('.hero')
   const visible = new Set()
@@ -27,8 +26,6 @@ export function startLight() {
   }
 
   const paint = () => {
-    root.style.setProperty('--lamp-x', `${now.x.toFixed(1)}px`)
-    root.style.setProperty('--lamp-y', `${now.y.toFixed(1)}px`)
     const boxes = [...visible].map((el) => [el, el.getBoundingClientRect()])
     for (const [el, box] of boxes) {
       el.style.setProperty('--x', `${(now.x - box.left).toFixed(1)}px`)
