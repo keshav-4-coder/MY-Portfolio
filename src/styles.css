@@ -155,8 +155,9 @@ a { color: inherit; }
   transform: translateX(-50%);
   --reach: 200px;
 }
-.home { display: block; border-radius: 99px; }
-.logo-mark { display: block; width: 44px; padding: 3px; }
+.home, .home img { display: block; border-radius: 99px; }
+.home { flex: none; }
+.home img { width: 44px; max-width: none; height: 44px; }
 .top nav { display: flex; }
 .top nav a { padding: 11px clamp(9px, 1.4vw, 16px); border-radius: 99px; font-size: 0.97rem; font-weight: 450; text-decoration: none; }
 .top nav a:hover { background: #fff; color: #000; }

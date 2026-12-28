@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import Logo from './Logo.jsx'
 import { about, certifications, education, person, pipeline, projects, road, skills } from './content.js'
 import { startGlass } from './glass.js'
 import { startLight } from './light.js'
@@ -17,7 +16,7 @@ function Header() {
   return (
     <header className="top glass" data-lit>
       <a className="home" href="#top" aria-label="Keshav Thapa Xetri, back to top">
-        <Logo />
+        <img src="/face.webp" alt="" width="44" height="44" />
       </a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
